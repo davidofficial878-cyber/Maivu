@@ -25,7 +25,7 @@
 
         <!-- Schritt 1 -->
         <div class="schritt aktiv" id="schritt1">
-            <h2>Starte deine Ausbildung in 60 Sekunden!</h2>
+            <h2>Starte deine Ausbildung bei <span id="targetCompany" style="color: #60a5fa;">uns im Betrieb</span> in 60 Sekunden!</h2>
             <p>Kein Lebenslauf, kein Anschreiben nötig. Welche Richtung passt zu dir?</p>
             <button class="antwort-btn" onclick="naechsterSchritt(2, 'Ausbildung')">🛠️ Ausbildung starten</button>
             <button class="antwort-btn" onclick="naechsterSchritt(2, 'Geselle / Fachkraft')">👷‍♂️ Ausgelernter Geselle</button>
@@ -89,6 +89,15 @@
             document.getElementById('zusammenfassung').innerHTML =
                 `Danke <strong>${name}</strong>! Wir melden uns unter <strong>${tel}</strong>.<br><br>` +
                 `<em>Deine Auswahl: ${auswahl.join(' • ')}</em>`;
+        }
+    </script>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const firma = params.get("firma");
+        if (firma) {
+            document.getElementById("targetCompany").textContent = firma;
+            document.title = "Ausbildung bei " + firma + " – 60-Sekunden-Bewerbung";
         }
     </script>
 
