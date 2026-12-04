@@ -90,6 +90,115 @@
     .wa-float { position: fixed; bottom: 22px; right: 22px; background: var(--whatsapp); color: #052e16; font-weight: 700; padding: 14px 20px; border-radius: 999px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 8px; z-index: 200; transition: transform 0.2s; }
     .wa-float:hover { transform: scale(1.05); }
 
+    /* WhatsApp links unten, damit rechts Platz für den KI-Chat ist */
+    .wa-float { left: 22px; right: auto; }
+
+    /* MAIVU AI Chat Widget */
+    .ai-chat-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: 1px solid #60a5fa;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s;
+    }
+    .ai-chat-btn:hover { transform: scale(1.05); }
+
+    .ai-chat-window {
+      position: fixed;
+      bottom: 84px;
+      right: 22px;
+      width: 350px;
+      max-width: calc(100vw - 44px);
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 300;
+    }
+    .ai-chat-window.open { display: flex; }
+
+    .ai-header {
+      background: #0f172a;
+      padding: 14px 16px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ai-header-title { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+    .ai-dot { width: 9px; height: 9px; background: #22c55e; border-radius: 50%; display: inline-block; }
+    .ai-close { background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; }
+
+    .ai-messages {
+      padding: 14px;
+      height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .msg-bot, .msg-user { padding: 10px 13px; border-radius: 12px; max-width: 85%; line-height: 1.45; }
+    .msg-bot { background: #0f172a; color: #f8fafc; align-self: flex-start; border: 1px solid #334155; }
+    .msg-user { background: #2563eb; color: #fff; align-self: flex-end; }
+
+    .ai-chips {
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-top: 1px solid #334155;
+      background: #162032;
+    }
+    .ai-chip {
+      background: #0f172a;
+      border: 1px solid #3b82f6;
+      color: #93c5fd;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .ai-chip:hover { background: #2563eb; color: #fff; }
+
+    .ai-input-wrap {
+      display: flex;
+      border-top: 1px solid #334155;
+      background: #0f172a;
+    }
+    .ai-input-wrap input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .ai-input-wrap button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
     @media (max-width: 640px) { .nav-links { display: none; } }
   </style>
@@ -323,6 +432,79 @@
     setCompare("before");
     updateCalc();
   </script>
+<!-- MAIVU KI-Chat Widget -->
+<button class="ai-chat-btn" onclick="toggleAiChat()">🤖 MAIVU KI-Assistent</button>
+
+<div class="ai-chat-window" id="aiChatWindow">
+  <div class="ai-header">
+    <div class="ai-header-title"><span class="ai-dot"></span> MAIVU KI-Berater</div>
+    <button class="ai-close" onclick="toggleAiChat()">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="msg-bot">Hallo! 👋 Ich bin der digitale Assistent von <strong>MAIVU</strong> aus Bad Windsheim. Wie können wir Ihrem Betrieb helfen?</div>
+  </div>
+  <div class="ai-chips">
+    <button class="ai-chip" onclick="quickAsk('Wie finden wir neue Azubis?')">🎓 Azubis finden</button>
+    <button class="ai-chip" onclick="quickAsk('Wie gewinnen wir mehr Kunden?')">📈 Mehr Kunden</button>
+    <button class="ai-chip" onclick="quickAsk('Wie viel Zeit kostet uns das?')">⏱️ Zeitaufwand</button>
+    <button class="ai-chip" onclick="quickAsk('Was kostet die Zusammenarbeit?')">💶 Preise & Ablauf</button>
+  </div>
+  <div class="ai-input-wrap">
+    <input type="text" id="aiUserInput" placeholder="Frage eingeben..." onkeypress="if(event.key==='Enter') sendAiMsg()" />
+    <button onclick="sendAiMsg()">Senden</button>
+  </div>
+</div>
+
+<script>
+  function toggleAiChat() {
+    document.getElementById("aiChatWindow").classList.toggle("open");
+  }
+
+  function quickAsk(text) {
+    document.getElementById("aiUserInput").value = text;
+    sendAiMsg();
+  }
+
+  function sendAiMsg() {
+    const input = document.getElementById("aiUserInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    const box = document.getElementById("aiMessages");
+    box.innerHTML += `<div class="msg-user">${text}</div>`;
+    input.value = "";
+    box.scrollTop = box.scrollHeight;
+
+    const typingId = "typing-" + Date.now();
+    box.innerHTML += `<div class="msg-bot" id="${typingId}" style="color:#94a3b8;">MAIVU KI tippt...</div>`;
+    box.scrollTop = box.scrollHeight;
+
+    setTimeout(() => {
+      const reply = getAiReply(text.toLowerCase());
+      document.getElementById(typingId).remove();
+      box.innerHTML += `<div class="msg-bot">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }, 650);
+  }
+
+  function getAiReply(q) {
+    const waLink = `https://wa.me{typeof WHATSAPP_NUMBER !== 'undefined' ? WHATSAPP_NUMBER : '491700000000'}?text=${encodeURIComponent("Hallo MAIVU, ich komme über euren KI-Chat auf der Webseite und habe Interesse an einem kurzen Austausch.")}`;
+
+    if (q.includes("azubi") || q.includes("mitarbeiter") || q.includes("fachkr")) {
+      return `Mit unserem <strong>60-Sekunden-Azubi-Funnel</strong> und authentischen Kurzvideos aus Ihrem Betrieb bewerben sich junge Leute direkt am Handy – ohne nervige Bewerbungsmappe. <br><br>👉 <a href="azubi_funnel.html" style="color:#60a5fa; text-decoration:underline;">Hier Demo testen</a> oder <a href="${waLink}" target="_blank" style="color:#4ade80; text-decoration:underline;">direkt per WhatsApp schreiben</a>.`;
+    }
+    if (q.includes("kunde") || q.includes("umsatz") || q.includes("werbung")) {
+      return `Wir schalten gezielte regionale Kurzvideos rund um <strong>Bad Windsheim</strong> und fangen jede Anfrage sofort per KI ab, damit kein Kunde verloren geht. <br><br>👉 <a href="${waLink}" target="_blank" style="color:#4ade80; text-decoration:underline;">Kostenloses 15-Min.-Gespräch anfragen</a>.`;
+    }
+    if (q.includes("zeit") || q.includes("aufwand") || q.includes("lange")) {
+      return `Ihr Aufwand liegt bei nur ca. <strong>45 Minuten</strong> für den Videodreh vor Ort bei Ihnen im Betrieb. Schnitt, Technik, Werbung und KI übernehmen wir komplett.`;
+    }
+    if (q.includes("preis") || q.includes("kost") || q.includes("geld") || q.includes("teuer")) {
+      return `Da wir kein teurer Agentur-Wasserkopf sind, bieten wir faire Pakete speziell für regionale Betriebe – angepasst daran, ob Sie Azubis oder Neukunden suchen. <br><br>👉 <a href="${waLink}" target="_blank" style="color:#4ade80; text-decoration:underline;">Unverbindlich Konditionen per WhatsApp anfragen</a>.`;
+    }
+    return `Gute Frage! Am besten klären wir das in einem kurzen, kostenlosen 15-Minuten-Gespräch direkt für Ihren Betrieb in der Region Bad Windsheim. <br><br>👉 <a href="${waLink}" target="_blank" style="color:#4ade80; text-decoration:underline;">Jetzt kurz per WhatsApp schreiben</a>.`;
+  }
+</script>
 </body>
 </html>
    
