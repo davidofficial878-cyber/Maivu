@@ -268,14 +268,19 @@
       </div>
     </section>
 
-    <!-- Live Demo Banner -->
+    <!-- Live Demo Banner mit Personalisierungs-Generator -->
     <section id="demo">
       <div class="demo-banner">
-        <div>
-          <h3>Live-Test: So bewerben sich Azubis heute</h3>
-          <p>Jugendliche schicken heute ungern klassische Bewerbungsmappen per Post. Testen Sie unseren interaktiven 60-Sekunden-Funnel direkt selbst auf dem Smartphone.</p>
+        <div style="flex: 1; min-width: 280px;">
+          <div class="badge" style="margin-bottom: 10px;">✨ Interaktive Live-Vorschau</div>
+          <h3>So sieht der Azubi-Funnel für Ihren Betrieb aus</h3>
+          <p style="margin-bottom: 18px;">Tippen Sie einfach Ihren Firmennamen ein und testen Sie sofort live am Smartphone, wie sich junge Bewerber in 60 Sekunden bei Ihnen eintragen.</p>
+          
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; max-width: 500px;">
+            <input type="text" id="demoCompanyInput" placeholder="Ihr Firmenname (z. B. Zimmerei Müller)" style="flex: 1; min-width: 210px; background: #0f172a; border: 1px solid #60a5fa;" />
+            <button onclick="openCustomFunnel()" class="btn btn-primary" style="white-space: nowrap;">Vorschau starten →</button>
+          </div>
         </div>
-        <a href="azubi_funnel.html" class="btn btn-primary">Live-Demo jetzt starten →</a>
       </div>
     </section>
 
@@ -382,8 +387,11 @@
   </a>
 
   <footer>
-    <div class="container">
-      © 2026 MAIVU – Digital, Marketing & KI | Bad Windsheim | <a href="impressum.html" style="text-decoration: underline;">Impressum & Datenschutz</a>
+    <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+      <div>© 2026 MAIVU – Digital, Marketing & KI | Bad Windsheim</div>
+      <a href="rechtliches.html" class="btn btn-outline" style="padding: 8px 18px; font-size: 0.85rem;">
+        ⚖️ Impressum & Datenschutz öffnen
+      </a>
     </div>
   </footer>
 
@@ -427,6 +435,15 @@
       const phoneText = phone ? ` (Rückruf: ${phone})` : "";
       const msg = `Hallo MAIVU, hier ist ${company}${phoneText}. Unser Ziel ist: ${goal}. Wir hätten Interesse an einem kurzen Erstgespräch.`;
       window.open(`https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function openCustomFunnel() {
+      const name = document.getElementById("demoCompanyInput").value.trim();
+      if (name) {
+        window.location.href = `azubi_funnel.html?firma=${encodeURIComponent(name)}`;
+      } else {
+        window.location.href = "azubi_funnel.html";
+      }
     }
 
     setCompare("before");
