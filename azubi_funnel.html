@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express-Bewerbung in 60 Sekunden | Powered by MAIVU</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+        .karte { background: #1e293b; padding: 35px; border-radius: 16px; max-width: 450px; width: 100%; border: 1px solid #38bdf8; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+        .fortschritt { background: #0f172a; height: 8px; border-radius: 10px; margin-bottom: 25px; overflow: hidden; }
+        .balken { background: #38bdf8; height: 100%; width: 25%; transition: 0.3s; }
+        h2 { color: #38bdf8; margin-top: 0; }
+        .antwort-btn { display: block; width: 100%; padding: 15px; margin: 12px 0; background: #0f172a; color: white; border: 1px solid #334155; border-radius: 10px; font-size: 16px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .antwort-btn:hover { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+        input { width: 100%; padding: 14px; margin: 10px 0; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-size: 15px; }
+        .schritt { display: none; }
+        .schritt.aktiv { display: block; }
+        .badge { font-size: 12px; color: #94a3b8; margin-top: 25px; }
+    </style>
+</head>
+<body>
+
+    <div class="karte">
+        <div class="fortschritt"><div class="balken" id="balken"></div></div>
+
+        <!-- Schritt 1 -->
+        <div class="schritt aktiv" id="schritt1">
+            <h2>Starte deine Ausbildung in 60 Sekunden!</h2>
+            <p>Kein Lebenslauf, kein Anschreiben nötig. Welche Richtung passt zu dir?</p>
+            <button class="antwort-btn" onclick="naechsterSchritt(2, 'Ausbildung')">🛠️ Ausbildung starten</button>
+            <button class="antwort-btn" onclick="naechsterSchritt(2, 'Geselle / Fachkraft')">👷‍♂️ Ausgelernter Geselle</button>
+            <button class="antwort-btn" onclick="naechsterSchritt(2, 'Praktikum')">👀 Erstmal Praktikum machen</button>
+        </div>
+
+        <!-- Schritt 2 -->
+        <div class="schritt" id="schritt2">
+            <h2>Was ist dir bei der Arbeit am wichtigsten?</h2>
+            <button class="antwort-btn" onclick="naechsterSchritt(3, 'Cooles Team')">🤝 Ein starkes, lockeres Team</button>
+            <button class="antwort-btn" onclick="naechsterSchritt(3, 'Gutes Gehalt')">💶 Überdurchschnittliche Bezahlung</button>
+            <button class="antwort-btn" onclick="naechsterSchritt(3, 'Abwechslung')">🚀 Abwechslungsreiche Projekte</button>
+        </div>
+
+        <!-- Schritt 3 -->
+        <div class="schritt" id="schritt3">
+            <h2>Wann könntest du frühestens starten?</h2>
+            <button class="antwort-btn" onclick="naechsterSchritt(4, 'Sofort')">⚡ Sofort / Nächsten Monat</button>
+            <button class="antwort-btn" onclick="naechsterSchritt(4, 'Zum Ausbildungsstart')">📅 Zum nächsten Ausbildungsstart</button>
+            <button class="antwort-btn" onclick="naechsterSchritt(4, 'Nach Absprache')">💬 Nach persönlichem Gespräch</button>
+        </div>
+
+        <!-- Schritt 4: Kontaktdaten -->
+        <div class="schritt" id="schritt4">
+            <h2>Fast geschafft! 🎉</h2>
+            <p>Wo dürfen wir uns kurz für ein lockeres Kennenlernen melden?</p>
+            <input type="text" id="bewerberName" placeholder="Dein Vor- und Nachname" required>
+            <input type="tel" id="bewerberTel" placeholder="Deine Handynummer (für WhatsApp / Anruf)" required>
+            <button class="antwort-btn" style="background: #4ade80; color: #0f172a; border: none;" onclick="abschliessen()">✅ Jetzt unverbindlich absenden</button>
+        </div>
+
+        <!-- Schritt 5: Fertig -->
+        <div class="schritt" id="schritt5">
+            <h2 style="color: #4ade80;">Perfekt, das hat geklappt!</h2>
+            <p id="zusammenfassung"></p>
+            <p style="font-size: 14px; color: #cbd5e1;">(So einfach gewinnen Betriebe mit MAIVU neue Bewerber direkt über das Smartphone!)</p>
+        </div>
+
+        <div class="badge">System entwickelt von <strong>MAIVU</strong> – Digital & KI</div>
+    </div>
+
+    <script>
+        let auswahl = [];
+
+        function naechsterSchritt(nummer, antwort) {
+            auswahl.push(antwort);
+            document.querySelectorAll('.schritt').forEach(s => s.classList.remove('aktiv'));
+            document.getElementById('schritt' + nummer).classList.add('aktiv');
+            document.getElementById('balken').style.width = (nummer * 25) + '%';
+        }
+
+        function abschliessen() {
+            let name = document.getElementById('bewerberName').value;
+            let tel = document.getElementById('bewerberTel').value;
+            if (!name || !tel) {
+                alert("Bitte Name und Handynummer eintragen!");
+                return;
+            }
+            document.querySelectorAll('.schritt').forEach(s => s.classList.remove('aktiv'));
+            document.getElementById('schritt5').classList.add('aktiv');
+            document.getElementById('zusammenfassung').innerHTML =
+                `Danke <strong>${name}</strong>! Wir melden uns unter <strong>${tel}</strong>.<br><br>` +
+                `<em>Deine Auswahl: ${auswahl.join(' • ')}</em>`;
+        }
+    </script>
+
+</body>
+</html>
