@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAIVU – Digital, Marketing & KI</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: white; line-height: 1.6; }
+        
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #020617; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #1e293b; }
+        nav a { color: #cbd5e1; text-decoration: none; margin-left: 20px; font-weight: bold; }
+        nav a:hover { color: #38bdf8; }
+
+        /* Hero-Bereich */
+        header { padding: 90px 20px; background: linear-gradient(135deg, #1e293b, #0f172a); text-align: center; }
+        h1 { font-size: 42px; color: #38bdf8; margin-bottom: 10px; }
+        .button { display: inline-block; padding: 15px 30px; background: #38bdf8; color: #0f172a; font-weight: bold; text-decoration: none; border-radius: 8px; margin-top: 20px; border: none; cursor: pointer; font-size: 16px; transition: 0.2s; }
+        .button:hover { background: #7dd3fc; transform: scale(1.03); }
+
+        /* NEU: Animierte Zahlen-Leiste */
+        .zahlen-leiste { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; background: #020617; padding: 35px 20px; border-bottom: 1px solid #1e293b; text-align: center; }
+        .zahl-box h2 { color: #38bdf8; font-size: 36px; margin: 0; }
+        .zahl-box p { margin: 5px 0 0; color: #94a3b8; font-size: 14px; }
+
+        /* Leistungs-Karten */
+        .container { max-width: 1000px; margin: 60px auto; padding: 0 20px; }
+        .karten-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+        .karte { flex: 1; min-width: 260px; background: #1e293b; padding: 25px; border-radius: 12px; border: 1px solid #334155; transition: 0.3s; }
+        .karte:hover { transform: translateY(-8px); border-color: #38bdf8; box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15); }
+        .karte h3 { color: #38bdf8; margin-top: 0; }
+
+        /* NEU: Vorher / Nachher Umschalter */
+        .vergleich-box { background: #1e293b; padding: 35px; border-radius: 12px; max-width: 800px; margin: 50px auto; text-align: center; border: 1px solid #334155; }
+        .switch-btns { margin-bottom: 20px; }
+        .switch-btn { padding: 10px 22px; margin: 5px; border-radius: 6px; border: 1px solid #38bdf8; background: transparent; color: white; font-weight: bold; cursor: pointer; }
+        .switch-btn.aktiv { background: #38bdf8; color: #0f172a; }
+        .vergleich-inhalt { background: #0f172a; padding: 25px; border-radius: 8px; text-align: left; }
+
+        /* Umsatz-Rechner */
+        .rechner-box { background: #1e293b; padding: 35px; border-radius: 12px; border: 1px solid #38bdf8; text-align: center; max-width: 700px; margin: 50px auto; }
+        input[type="range"] { width: 80%; margin: 15px 0; accent-color: #38bdf8; cursor: pointer; }
+
+        /* FAQ */
+        details { background: #1e293b; margin: 10px 0; padding: 18px; border-radius: 8px; border: 1px solid #334155; cursor: pointer; }
+        summary { font-weight: bold; color: #38bdf8; font-size: 18px; }
+
+        /* Kontaktformular mit Rückruf-Wunschzeit */
+        .kontakt-box { background: #1e293b; padding: 35px; border-radius: 12px; max-width: 600px; margin: 50px auto; }
+        input[type="text"], input[type="email"], select, textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-family: Arial, sans-serif; }
+        footer { text-align: center; padding: 30px; background: #020617; color: #64748b; font-size: 14px; }
+
+        /* Live KI-Chatbot */
+        .chat-btn { position: fixed; bottom: 25px; right: 25px; background: #38bdf8; color: #0f172a; font-weight: bold; padding: 15px 22px; border-radius: 50px; border: none; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.4); font-size: 15px; z-index: 200; }
+        .chat-fenster { display: none; position: fixed; bottom: 85px; right: 25px; width: 320px; background: #1e293b; border: 1px solid #38bdf8; border-radius: 12px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 200; }
+        .chat-verlauf { height: 180px; overflow-y: auto; background: #0f172a; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <strong style="color: #38bdf8; font-size: 22px; letter-spacing: 2px;">MAIVU</strong>
+        <div>
+            <a href="#leistungen">Leistungen</a>
+            <a href="#vergleich">Vorher / Nachher</a>
+            <a href="#rechner">Potenzial-Rechner</a>
+            <a href="#faq">FAQ</a>
+            <a href="#kontakt">Kontakt</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>MAIVU – Mehr Kunden & Azubis für Betriebe in Franken</h1>
+        <p>Wir verbinden moderne Kurzvideos, gezielte Online-Werbung und KI-Automatisierung zu einem System.</p>
+        <a href="#kontakt" class="button">Kostenloses Erstgespräch anfragen</a>
+    </header>
+
+    <!-- NEU FEATURE 1: Animierte Zahlen-Leiste -->
+    <div class="zahlen-leiste">
+        <div class="zahl-box">
+            <h2 id="stat1">0</h2>
+            <p>Sekunden KI-Antwortzeit auf Anfragen</p>
+        </div>
+        <div class="zahl-box">
+            <h2 id="stat2">0%</h2>
+            <p>Fokus auf messbare Ergebnisse</p>
+        </div>
+        <div class="zahl-box">
+            <h2 id="stat3">0 Min.</h2>
+            <p>Zeitaufwand für Sie beim Videodreh</p>
+        </div>
+    </div>
+
+    <div class="container" id="leistungen">
+        <h2 style="text-align: center;">Unsere 3 Bausteine für euren Erfolg</h2>
+        <div class="karten-grid">
+            <div class="karte">
+                <h3>1. Kurzvideos vor Ort</h3>
+                <p>Wir drehen authentische Reels & TikToks direkt in eurem Betrieb – perfekt für Kunden und neue Mitarbeiter.</p>
+            </div>
+            <div class="karte">
+                <h3>2. Gezielte Werbung</h3>
+                <p>Wir schalten eure Videos genau für Menschen aus der Region, die nach euren Leistungen suchen.</p>
+            </div>
+            <div class="karte">
+                <h3>3. KI & Webseiten</h3>
+                <p>Schnelle Landingpages und automatische KI-Systeme sorgen dafür, dass keine Anfrage mehr verloren geht.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEU FEATURE 2: Interaktiver Vorher / Nachher Umschalter -->
+    <div class="container" id="vergleich">
+        <div class="vergleich-box">
+            <h2>Der Unterschied für Ihren Betrieb</h2>
+            <p>Klicken Sie auf beide Ansichten, um zu sehen, was sich mit MAIVU ändert:</p>
+            <div class="switch-btns">
+                <button class="switch-btn aktiv" id="btnOhne" onclick="zeigeVergleich('ohne')">❌ Ohne MAIVU (Alltag heute)</button>
+                <button class="switch-btn" id="btnMit" onclick="zeigeVergleich('mit')">✅ Mit MAIVU (Unser System)</button>
+            </div>
+            <div class="vergleich-inhalt" id="vergleichText">
+                <p>• Kunden und Bewerber finden den Betrieb kaum auf Instagram oder Google.</p>
+                <p>• Anrufe gehen unter, weil Sie selbst auf der Baustelle oder im Laden arbeiten.</p>
+                <p>• Veraltete Webseite schreckt junge Interessenten ab.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="rechner">
+        <div class="rechner-box">
+            <h2>Was bringen euch 5 neue Kunden pro Monat?</h2>
+            <p>Schieben Sie den Regler auf den durchschnittlichen Wert eines Kundenauftrags:</p>
+            <input type="range" id="auftragWert" min="100" max="5000" step="100" value="800" oninput="berechneUmsatz()">
+            <p style="font-size: 18px;">Wert pro Auftrag: <strong id="wertAnzeige" style="color: #38bdf8;">800 €</strong></p>
+            <p style="font-size: 22px; background: #0f172a; padding: 15px; border-radius: 8px;">
+                Zusätzlicher Umsatz pro Monat (bei 5 neuen Kunden): <br>
+                <strong id="ergebnisAnzeige" style="color: #4ade80; font-size: 28px;">4.000 €</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="container" id="faq" style="max-width: 700px;">
+        <h2 style="text-align: center;">Häufige Fragen von Betrieben</h2>
+        <details>
+            <summary>Wie viel Zeit kostet uns die Zusammenarbeit mit MAIVU?</summary>
+            <p>Fast gar keine! Wir kommen für ca. 45 Minuten bei Ihnen vorbei – den kompletten Schnitt, die Werbung und die Technik übernehmen wir.</p>
+        </details>
+        <details>
+            <summary>Für welche Betriebe funktioniert das am besten?</summary>
+            <p>Besonders gut für Handwerksbetriebe, Fitnessstudios, Friseure, Gastronomie und lokale Dienstleister rund um Bad Windsheim & Neustadt a.d. Aisch.</p>
+        </details>
+        <details>
+            <summary>Was macht eure KI-Automatisierung genau?</summary>
+            <p>Wenn sich jemand über eure Werbung meldet, antwortet unser System sofort automatisch und trägt den Termin direkt bei Ihnen ein.</p>
+        </details>
+    </div>
+
+    <!-- NEU FEATURE 3: Kontaktformular mit Paket- & Rückruf-Auswahl -->
+    <div class="kontakt-box" id="kontakt">
+        <h2>Jetzt unverbindlich bei MAIVU anfragen</h2>
+        <form onsubmit="nachrichtSenden(event)">
+            <input type="text" id="kundenName" placeholder="Ihr Name / Firma" required>
+            <input type="email" id="kundenMail" placeholder="Ihre E-Mail-Adresse" required>
+            <select id="kundenZiel">
+                <option value="Neue Kunden gewinnen">Ziel: Neue Kunden gewinnen</option>
+                <option value="Neue Mitarbeiter / Azubis finden">Ziel: Neue Mitarbeiter / Azubis finden</option>
