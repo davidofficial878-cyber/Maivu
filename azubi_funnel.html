@@ -1,105 +1,241 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Express-Bewerbung in 60 Sekunden | Powered by MAIVU</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
-        .karte { background: #1e293b; padding: 35px; border-radius: 16px; max-width: 450px; width: 100%; border: 1px solid #38bdf8; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
-        .fortschritt { background: #0f172a; height: 8px; border-radius: 10px; margin-bottom: 25px; overflow: hidden; }
-        .balken { background: #38bdf8; height: 100%; width: 25%; transition: 0.3s; }
-        h2 { color: #38bdf8; margin-top: 0; }
-        .antwort-btn { display: block; width: 100%; padding: 15px; margin: 12px 0; background: #0f172a; color: white; border: 1px solid #334155; border-radius: 10px; font-size: 16px; cursor: pointer; font-weight: bold; transition: 0.2s; }
-        .antwort-btn:hover { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
-        input { width: 100%; padding: 14px; margin: 10px 0; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-size: 15px; }
-        .schritt { display: none; }
-        .schritt.aktiv { display: block; }
-        .badge { font-size: 12px; color: #94a3b8; margin-top: 25px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>60-Sekunden Azubi-Bewerbung – MAIVU Demo</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(17, 25, 40, 0.85);
+      --accent: #3b82f6;
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.14), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .top-bar { width: 100%; max-width: 520px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .back-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    .back-link:hover { color: var(--gold-light); }
+    .demo-tag { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--gold-light); padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+
+    .funnel-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Fortschrittsbalken */
+    .progress-wrap { margin-bottom: 24px; }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+    .progress-bar { width: 100%; height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 25%; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.35s ease; }
+
+    h1 { font-size: 1.65rem; line-height: 1.25; margin-bottom: 10px; }
+    .highlight { color: var(--gold-light); }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+
+    /* Auswahl-Buttons */
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .opt-btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 16px 18px;
+      border-radius: 14px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .opt-btn:hover { border-color: var(--gold); transform: translateX(4px); background: rgba(245, 158, 11, 0.08); }
+
+    /* Formular Inputs */
+    .input-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+    }
+    .btn-submit:hover { filter: brightness(1.1); }
+
+    .step { display: none; animation: fadeIn 0.35s ease; }
+    .step.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .footer-note { margin-top: 20px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+  </style>
 </head>
 <body>
 
-    <div class="karte">
-        <div class="fortschritt"><div class="balken" id="balken"></div></div>
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← Zurück zu MAIVU</a>
+    <span class="demo-tag">⚡ 60-Sekunden-Demo</span>
+  </div>
 
-        <!-- Schritt 1 -->
-        <div class="schritt aktiv" id="schritt1">
-            <h2>Starte deine Ausbildung bei <span id="targetCompany" style="color: #60a5fa;">uns im Betrieb</span> in 60 Sekunden!</h2>
-            <p>Kein Lebenslauf, kein Anschreiben nötig. Welche Richtung passt zu dir?</p>
-            <button class="antwort-btn" onclick="naechsterSchritt(2, 'Ausbildung')">🛠️ Ausbildung starten</button>
-            <button class="antwort-btn" onclick="naechsterSchritt(2, 'Geselle / Fachkraft')">👷‍♂️ Ausgelernter Geselle</button>
-            <button class="antwort-btn" onclick="naechsterSchritt(2, 'Praktikum')">👀 Erstmal Praktikum machen</button>
-        </div>
-
-        <!-- Schritt 2 -->
-        <div class="schritt" id="schritt2">
-            <h2>Was ist dir bei der Arbeit am wichtigsten?</h2>
-            <button class="antwort-btn" onclick="naechsterSchritt(3, 'Cooles Team')">🤝 Ein starkes, lockeres Team</button>
-            <button class="antwort-btn" onclick="naechsterSchritt(3, 'Gutes Gehalt')">💶 Überdurchschnittliche Bezahlung</button>
-            <button class="antwort-btn" onclick="naechsterSchritt(3, 'Abwechslung')">🚀 Abwechslungsreiche Projekte</button>
-        </div>
-
-        <!-- Schritt 3 -->
-        <div class="schritt" id="schritt3">
-            <h2>Wann könntest du frühestens starten?</h2>
-            <button class="antwort-btn" onclick="naechsterSchritt(4, 'Sofort')">⚡ Sofort / Nächsten Monat</button>
-            <button class="antwort-btn" onclick="naechsterSchritt(4, 'Zum Ausbildungsstart')">📅 Zum nächsten Ausbildungsstart</button>
-            <button class="antwort-btn" onclick="naechsterSchritt(4, 'Nach Absprache')">💬 Nach persönlichem Gespräch</button>
-        </div>
-
-        <!-- Schritt 4: Kontaktdaten -->
-        <div class="schritt" id="schritt4">
-            <h2>Fast geschafft! 🎉</h2>
-            <p>Wo dürfen wir uns kurz für ein lockeres Kennenlernen melden?</p>
-            <input type="text" id="bewerberName" placeholder="Dein Vor- und Nachname" required>
-            <input type="tel" id="bewerberTel" placeholder="Deine Handynummer (für WhatsApp / Anruf)" required>
-            <button class="antwort-btn" style="background: #4ade80; color: #0f172a; border: none;" onclick="abschliessen()">✅ Jetzt unverbindlich absenden</button>
-        </div>
-
-        <!-- Schritt 5: Fertig -->
-        <div class="schritt" id="schritt5">
-            <h2 style="color: #4ade80;">Perfekt, das hat geklappt!</h2>
-            <p id="zusammenfassung"></p>
-            <p style="font-size: 14px; color: #cbd5e1;">(So einfach gewinnen Betriebe mit MAIVU neue Bewerber direkt über das Smartphone!)</p>
-        </div>
-
-        <div class="badge">System entwickelt von <strong>MAIVU</strong> – Digital & KI</div>
+  <div class="funnel-card">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="stepText">Schritt 1 von 4</span>
+        <span>⏱️ Noch ca. 45 Sek.</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
-    <script>
-        let auswahl = [];
+    <!-- Schritt 1 -->
+    <div class="step active" id="step1">
+      <h1>Starte deine Ausbildung bei <span class="highlight" id="targetCompany">deinem Top-Betrieb</span>!</h1>
+      <p class="sub">Kein Lebenslauf-Stress, kein langes Anschreiben. Beantworte 3 kurze Fragen direkt am Handy.</p>
+      <div class="options">
+        <button class="opt-btn" onclick="nextStep(2, 'Ausbildung starten')"><span>🎓 Ausbildung starten (2027)</span> <span>→</span></button>
+        <button class="opt-btn" onclick="nextStep(2, 'Praktikum / Schnuppertag')"><span>🛠️ Erstmal Praktikum / Schnuppertag</span> <span>→</span></button>
+        <button class="opt-btn" onclick="nextStep(2, 'Quereinstieg / Job')"><span>🚀 Direkteinstieg / Jobwechsel</span> <span>→</span></button>
+      </div>
+    </div>
 
-        function naechsterSchritt(nummer, antwort) {
-            auswahl.push(antwort);
-            document.querySelectorAll('.schritt').forEach(s => s.classList.remove('aktiv'));
-            document.getElementById('schritt' + nummer).classList.add('aktiv');
-            document.getElementById('balken').style.width = (nummer * 25) + '%';
-        }
+    <!-- Schritt 2 -->
+    <div class="step" id="step2">
+      <h1>Was macht dir am meisten Spaß?</h1>
+      <p class="sub">Wähle aus, was am besten zu dir passt:</p>
+      <div class="options">
+        <button class="opt-btn" onclick="nextStep(3, 'Praktisch anpacken & Technik')"><span>🔧 Praktisch anpacken & Technik</span> <span>→</span></button>
+        <button class="opt-btn" onclick="nextStep(3, 'Kundenkontakt & Beratung')"><span>🤝 Mit Menschen arbeiten & beraten</span> <span>→</span></button>
+        <button class="opt-btn" onclick="nextStep(3, 'Organisation & Büro')"><span>💻 Planung, Computer & Organisation</span> <span>→</span></button>
+      </div>
+    </div>
 
-        function abschliessen() {
-            let name = document.getElementById('bewerberName').value;
-            let tel = document.getElementById('bewerberTel').value;
-            if (!name || !tel) {
-                alert("Bitte Name und Handynummer eintragen!");
-                return;
-            }
-            document.querySelectorAll('.schritt').forEach(s => s.classList.remove('aktiv'));
-            document.getElementById('schritt5').classList.add('aktiv');
-            document.getElementById('zusammenfassung').innerHTML =
-                `Danke <strong>${name}</strong>! Wir melden uns unter <strong>${tel}</strong>.<br><br>` +
-                `<em>Deine Auswahl: ${auswahl.join(' • ')}</em>`;
-        }
-    </script>
+    <!-- Schritt 3 -->
+    <div class="step" id="step3">
+      <h1>Wann könntest du starten?</h1>
+      <p class="sub">Nur noch ein kurzer Klick bis zum Abschluss:</p>
+      <div class="options">
+        <button class="opt-btn" onclick="nextStep(4, 'Zum nächsten Ausbildungsstart')"><span>📅 Zum nächsten Ausbildungsstart</span> <span>→</span></button>
+        <button class="opt-btn" onclick="nextStep(4, 'Ab sofort / flexibel')"><span>⚡ Ab sofort / nach Absprache</span> <span>→</span></button>
+        <button class="opt-btn" onclick="nextStep(4, 'In den nächsten Schulferien (Praktikum)')"><span>☀️ In den nächsten Schulferien</span> <span>→</span></button>
+      </div>
+    </div>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const firma = params.get("firma");
-        if (firma) {
-            document.getElementById("targetCompany").textContent = firma;
-            document.title = "Ausbildung bei " + firma + " – 60-Sekunden-Bewerbung";
-        }
-    </script>
+    <!-- Schritt 4 -->
+    <div class="step" id="step4">
+      <h1>Fast geschafft! Wie erreichen wir dich?</h1>
+      <p class="sub">Wir melden uns ganz unkompliziert per WhatsApp oder kurzem Anruf bei dir.</p>
+      <form onsubmit="finishFunnel(event)">
+        <div class="input-group">
+          <label>Dein Vor- und Nachname</label>
+          <input type="text" id="applicantName" placeholder="z. B. Lukas Weber" required />
+        </div>
+        <div class="input-group">
+          <label>Deine Handynummer (für WhatsApp / Rückruf)</label>
+          <input type="tel" id="applicantPhone" placeholder="z. B. 0176 12345678" required />
+        </div>
+        <div class="input-group">
+          <label>Dein Wohnort</label>
+          <input type="text" id="applicantCity" placeholder="z. B. Bad Windsheim" required />
+        </div>
+        <button type="submit" class="btn-submit">✅ Bewerbung in 1 Klick absenden</button>
+      </form>
+    </div>
 
+    <!-- Schritt 5: Erfolg -->
+    <div class="step" id="step5" style="text-align: center;">
+      <div style="font-size: 3rem; margin-bottom: 10px;">🎉</div>
+      <h1>Perfekt, <span class="highlight" id="doneName"></span>!</h1>
+      <p class="sub">Deine Kurzbewerbung für <strong id="doneCompany" style="color: #fff;"></strong> wurde erfasst. So einfach bewerben sich junge Leute heute!</p>
+      <div style="background: #0f172a; border: 1px solid var(--border); padding: 16px; border-radius: 14px; text-align: left; font-size: 0.9rem; margin-bottom: 20px;" id="summaryBox"></div>
+      <a href="index.html" class="btn-submit" style="display: inline-block; text-decoration: none;">Zurück zur MAIVU-Hauptseite</a>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Powered by <strong>MAIVU</strong> – Digital, Marketing & KI | Bad Windsheim
+  </div>
+
+  <script>
+    const answers = [];
+    const params = new URLSearchParams(window.location.search);
+    const companyName = params.get("firma") || "deinem Wunschbetrieb";
+
+    document.getElementById("targetCompany").textContent = companyName;
+    document.getElementById("doneCompany").textContent = companyName;
+
+    function nextStep(stepNum, choice) {
+      if (choice) answers.push(choice);
+      document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+      document.getElementById("step" + stepNum).classList.add("active");
+      document.getElementById("stepText").textContent = `Schritt ${stepNum} von 4`;
+      document.getElementById("progressFill").style.width = (stepNum * 25) + "%";
+    }
+
+    function finishFunnel(e) {
+      e.preventDefault();
+      const name = document.getElementById("applicantName").value;
+      const phone = document.getElementById("applicantPhone").value;
+      const city = document.getElementById("applicantCity").value;
+
+      document.getElementById("doneName").textContent = name;
+      document.getElementById("summaryBox").innerHTML = `
+        <strong>📋 Live-Vorschau der Daten für den Chef:</strong><br><br>
+        👤 <strong>Name:</strong> ${name}<br>
+        📞 <strong>Handynummer:</strong> ${phone}<br>
+        📍 <strong>Wohnort:</strong> ${city}<br>
+        🏢 <strong>Betrieb:</strong> ${companyName}<br>
+        <strong>Auswahl:</strong> ${answers.join(" · ")}
+      `;
+
+      document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+      document.getElementById("step5").classList.add("active");
+      document.getElementById("stepText").textContent = "Bewerbung abgeschlossen";
+      document.getElementById("progressFill").style.width = "100%";
+    }
+  </script>
 </body>
 </html>
