@@ -325,59 +325,60 @@
       transform: translateY(0);
     }
 
-    /* === MOBILE OPTIMIERUNG (HANDY-FIX) === */
+    /* === MOBILE FIX 2.0 (KEIN ÜBERLAPPEN MEHR) === */
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
-      nav { height: 62px; }
-      .nav-logo { height: 38px; }
+      nav { height: 60px; }
+      .nav-logo { height: 36px; }
 
-      /* Hero & Überschriften angenehmer machen */
-      .hero { padding: 48px 0 36px; }
-      h1 { font-size: 1.85rem; line-height: 1.2; }
-      h2 { font-size: 1.55rem; }
-      .hero p { font-size: 1rem; margin-bottom: 24px; }
+      .hero { padding: 40px 0 30px; }
+      h1 { font-size: 1.75rem; line-height: 1.2; }
+      h2 { font-size: 1.45rem; }
+      .hero p { font-size: 0.98rem; margin-bottom: 20px; }
 
-      /* Buttons untereinander in voller Breite */
       .btn-group { flex-direction: column; width: 100%; }
       .btn-group .btn { width: 100%; text-align: center; }
 
-      /* Karten & Rechner kompakt halten */
-      section { padding: 40px 0; }
+      section { padding: 36px 0; }
       .card, .stat-card, .calc-box, .compare-box, .form-box, .demo-banner {
-        padding: 20px 18px;
+        padding: 18px 16px;
       }
       .stats { grid-template-columns: 1fr; gap: 12px; }
-      .stat-num { font-size: 1.8rem; }
-
-      /* Vorher/Nachher-Buttons nebeneinander aber kompakt */
       .toggle-wrap { flex-direction: column; gap: 8px; }
       .toggle-btn { width: 100%; }
 
-      /* WhatsApp unten links als kompakter runder Kreis, damit rechts Platz für KI-Bot bleibt */
+      /* WICHTIG: Extra Platz ganz unten, damit Datenschutz nie überdeckt wird! */
+      footer {
+        padding-bottom: 130px !important;
+      }
+
+      /* WhatsApp & KI-Bot sauber übereinander rechts unten statt nebeneinander */
       .wa-float {
-        bottom: 16px;
-        left: 16px;
-        padding: 12px 15px;
-        font-size: 0.85rem;
+        left: auto !important;
+        right: 14px !important;
+        bottom: 72px !important;
+        padding: 10px 14px !important;
+        font-size: 0.82rem !important;
+        border-radius: 999px !important;
       }
 
-      /* KI-Bot Button kompakt unten rechts */
       .ai-chat-btn {
-        bottom: 16px;
-        right: 16px;
-        padding: 12px 15px;
-        font-size: 0.85rem;
+        left: auto !important;
+        right: 14px !important;
+        bottom: 16px !important;
+        padding: 11px 16px !important;
+        font-size: 0.85rem !important;
       }
 
-      /* KI-Chat Fenster fast volle Handybreite */
+      /* Chat-Fenster öffnet sich sauber über den Buttons */
       .ai-chat-window {
-        bottom: 74px;
-        right: 12px;
-        left: 12px;
-        width: auto;
-        max-width: none;
+        bottom: 72px !important;
+        right: 12px !important;
+        left: 12px !important;
+        width: auto !important;
+        max-width: none !important;
       }
-      .ai-messages { height: 240px; }
+      .ai-messages { height: 230px !important; }
     }
   </style>
 </head>
