@@ -90,117 +90,240 @@
     .wa-float { position: fixed; bottom: 22px; right: 22px; background: var(--whatsapp); color: #052e16; font-weight: 700; padding: 14px 20px; border-radius: 999px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 8px; z-index: 200; transition: transform 0.2s; }
     .wa-float:hover { transform: scale(1.05); }
 
-    /* WhatsApp links unten, damit rechts Platz für den KI-Chat ist */
+    /* === MAIVU AI CHAT 2.0 (GOLD & GLASS) === */
     .wa-float { left: 22px; right: auto; }
 
-    /* MAIVU AI Chat Widget */
     .ai-chat-btn {
       position: fixed;
       bottom: 22px;
       right: 22px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      border: 1px solid #60a5fa;
-      padding: 14px 20px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      padding: 13px 20px;
       border-radius: 999px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.25);
       z-index: 300;
       display: flex;
       align-items: center;
-      gap: 8px;
-      transition: transform 0.2s;
+      gap: 10px;
+      transition: all 0.25s ease;
     }
-    .ai-chat-btn:hover { transform: scale(1.05); }
+    .ai-chat-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 35px rgba(245, 158, 11, 0.4);
+      border-color: #fcd34d;
+    }
+    .ai-pulse {
+      width: 10px; height: 10px; background: #22c55e; border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulseGreen 1.8s infinite;
+    }
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
 
     .ai-chat-window {
       position: fixed;
       bottom: 84px;
       right: 22px;
-      width: 350px;
+      width: 380px;
       max-width: calc(100vw - 44px);
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 18px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      background: rgba(13, 19, 33, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
       display: none;
       flex-direction: column;
       overflow: hidden;
       z-index: 300;
+      animation: chatPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ai-chat-window.open { display: flex; }
+    @keyframes chatPop { from { opacity: 0; transform: translateY(15px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     .ai-header {
-      background: #0f172a;
-      padding: 14px 16px;
-      border-bottom: 1px solid #334155;
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      padding: 15px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+    .ai-avatar {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 0.9rem;
+    }
     .ai-header-title { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
-    .ai-dot { width: 9px; height: 9px; background: #22c55e; border-radius: 50%; display: inline-block; }
+    .ai-dot {
+      width: 9px; height: 9px; background: #22c55e; border-radius: 50%; display: inline-block;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulseGreen 1.8s infinite;
+    }
     .ai-close { background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; }
+    .ai-close:hover { color: #fff; }
 
     .ai-messages {
-      padding: 14px;
-      height: 270px;
+      padding: 16px;
+      height: 310px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       font-size: 0.9rem;
     }
-    .msg-bot, .msg-user { padding: 10px 13px; border-radius: 12px; max-width: 85%; line-height: 1.45; }
-    .msg-bot { background: #0f172a; color: #f8fafc; align-self: flex-start; border: 1px solid #334155; }
-    .msg-user { background: #2563eb; color: #fff; align-self: flex-end; }
+    .msg-bot, .msg-user { padding: 11px 14px; border-radius: 14px; max-width: 86%; line-height: 1.48; }
+    .msg-bot {
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      align-self: flex-start;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-user {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* 3 hüpfende Punkte Animation */
+    .typing-dots { display: inline-flex; gap: 4px; padding: 4px 2px; }
+    .typing-dots span {
+      width: 6px; height: 6px; background: #fcd34d; border-radius: 50%;
+      animation: bounceDot 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounceDot { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
 
     .ai-chips {
-      padding: 8px 12px;
+      padding: 10px 12px;
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
-      border-top: 1px solid #334155;
-      background: #162032;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      background: rgba(15, 23, 42, 0.9);
     }
     .ai-chip {
-      background: #0f172a;
-      border: 1px solid #3b82f6;
-      color: #93c5fd;
-      padding: 5px 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 0.78rem;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
+      transition: 0.2s;
     }
-    .ai-chip:hover { background: #2563eb; color: #fff; }
+    .ai-chip:hover { background: #f59e0b; color: #070b14; }
 
     .ai-input-wrap {
       display: flex;
-      border-top: 1px solid #334155;
-      background: #0f172a;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: #090d16;
     }
     .ai-input-wrap input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 12px;
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
+      flex: 1; border: none; background: transparent; padding: 13px 14px; color: #fff; font-size: 0.9rem; outline: none;
     }
     .ai-input-wrap button {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 0 16px;
-      font-weight: 600;
-      cursor: pointer;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #070b14; border: none; padding: 0 18px; font-weight: 800; cursor: pointer;
     }
 
     footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
     @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* === MAIVU PREMIUM DESIGN UPGRADE === */
+    :root {
+      --bg: #070b14;
+      --card: rgba(17, 25, 40, 0.78);
+      --accent: #3b82f6;
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    /* Tech-Gitter & Lichtschein im Hintergrund */
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.12), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      overflow-x: hidden;
+    }
+
+    /* Edler Gold-Farbverlauf für die Hauptüberschrift */
+    .hero h1 {
+      background: linear-gradient(135deg, #ffffff 30%, var(--gold-light) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Gold-Akzent beim Badge */
+    .badge {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold-light);
+    }
+
+    /* Glänzende Buttons mit Schwebe-Effekt */
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.55);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* Glas-Karten mit Hover-Glow */
+    .card, .stat-card, .compare-box, .calc-box, .form-box, details {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .card:hover, .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+    }
+    .stat-num {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scroll-Animation Klassen */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -449,26 +572,36 @@
     setCompare("before");
     updateCalc();
   </script>
-<!-- MAIVU KI-Chat Widget -->
-<button class="ai-chat-btn" onclick="toggleAiChat()">🤖 MAIVU KI-Assistent</button>
+<!-- MAIVU KI-Chat Widget 2.0 -->
+<button class="ai-chat-btn" onclick="toggleAiChat()">
+  <span class="ai-pulse"></span> ✨ MAIVU KI-Strategie-Bot
+</button>
 
 <div class="ai-chat-window" id="aiChatWindow">
   <div class="ai-header">
-    <div class="ai-header-title"><span class="ai-dot"></span> MAIVU KI-Berater</div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="ai-avatar">M</div>
+      <div>
+        <div style="font-weight:700; font-size:0.95rem; color:#fff;">MAIVU KI-Stratege</div>
+        <div style="font-size:0.75rem; color:#4ade80;">● Online · Bad Windsheim</div>
+      </div>
+    </div>
     <button class="ai-close" onclick="toggleAiChat()">✕</button>
   </div>
   <div class="ai-messages" id="aiMessages">
-    <div class="msg-bot">Hallo! 👋 Ich bin der digitale Assistent von <strong>MAIVU</strong> aus Bad Windsheim. Wie können wir Ihrem Betrieb helfen?</div>
+    <div class="msg-bot">
+      Servus! 👋 Ich bin die <strong>MAIVU KI</strong>. Verraten Sie mir kurz Ihre <strong>Branche</strong> oder Ihren <strong>Firmennamen</strong> – ich erstelle Ihnen sofort eine Video-Idee &amp; Ihre persönliche Azubi-Vorschau!
+    </div>
   </div>
   <div class="ai-chips">
-    <button class="ai-chip" onclick="quickAsk('Wie finden wir neue Azubis?')">🎓 Azubis finden</button>
-    <button class="ai-chip" onclick="quickAsk('Wie gewinnen wir mehr Kunden?')">📈 Mehr Kunden</button>
-    <button class="ai-chip" onclick="quickAsk('Wie viel Zeit kostet uns das?')">⏱️ Zeitaufwand</button>
-    <button class="ai-chip" onclick="quickAsk('Was kostet die Zusammenarbeit?')">💶 Preise & Ablauf</button>
+    <button class="ai-chip" onclick="quickAsk('Ich habe einen Handwerksbetrieb')">🔨 Handwerk</button>
+    <button class="ai-chip" onclick="quickAsk('Ich suche dringend Azubis')">🎓 Azubis finden</button>
+    <button class="ai-chip" onclick="quickAsk('Zeig mir eine Video-Idee')">🎬 Video-Idee</button>
+    <button class="ai-chip" onclick="quickAsk('Was kostet das?')">💶 Konditionen</button>
   </div>
   <div class="ai-input-wrap">
-    <input type="text" id="aiUserInput" placeholder="Frage eingeben..." onkeypress="if(event.key==='Enter') sendAiMsg()" />
-    <button onclick="sendAiMsg()">Senden</button>
+    <input type="text" id="aiUserInput" placeholder="z. B. Zimmerei Müller oder Kfz-Werkstatt..." onkeypress="if(event.key==='Enter') sendAiMsg()" />
+    <button onclick="sendAiMsg()">→</button>
   </div>
 </div>
 
@@ -484,43 +617,85 @@
 
   function sendAiMsg() {
     const input = document.getElementById("aiUserInput");
-    const text = input.value.trim();
-    if (!text) return;
+    const rawText = input.value.trim();
+    if (!rawText) return;
 
     const box = document.getElementById("aiMessages");
-    box.innerHTML += `<div class="msg-user">${text}</div>`;
+    const userMessage = document.createElement("div");
+    userMessage.className = "msg-user";
+    userMessage.textContent = rawText;
+    box.appendChild(userMessage);
     input.value = "";
     box.scrollTop = box.scrollHeight;
 
-    const typingId = "typing-" + Date.now();
-    box.innerHTML += `<div class="msg-bot" id="${typingId}" style="color:#94a3b8;">MAIVU KI tippt...</div>`;
+    const typingMessage = document.createElement("div");
+    typingMessage.className = "msg-bot";
+    typingMessage.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+    box.appendChild(typingMessage);
     box.scrollTop = box.scrollHeight;
 
     setTimeout(() => {
-      const reply = getAiReply(text.toLowerCase());
-      document.getElementById(typingId).remove();
-      box.innerHTML += `<div class="msg-bot">${reply}</div>`;
+      const reply = generateSmartReply(rawText);
+      typingMessage.remove();
+      const replyMessage = document.createElement("div");
+      replyMessage.className = "msg-bot";
+      replyMessage.innerHTML = reply;
+      box.appendChild(replyMessage);
       box.scrollTop = box.scrollHeight;
-    }, 650);
+    }, 750);
   }
 
-  function getAiReply(q) {
-    const waLink = `https://wa.me{typeof WHATSAPP_NUMBER !== 'undefined' ? WHATSAPP_NUMBER : '491700000000'}?text=${encodeURIComponent("Hallo MAIVU, ich komme über euren KI-Chat auf der Webseite und habe Interesse an einem kurzen Austausch.")}`;
+  function generateSmartReply(raw) {
+    const q = raw.toLowerCase();
+    const waNum = typeof WHATSAPP_NUMBER !== "undefined" ? WHATSAPP_NUMBER : "491700000000";
+    const waLink = `https://wa.me/${waNum}?text=${encodeURIComponent("Servus MAIVU, ich habe gerade euren KI-Strategen getestet (" + raw + ") und hätte Interesse an einem kurzen Austausch.")}`;
 
-    if (q.includes("azubi") || q.includes("mitarbeiter") || q.includes("fachkr")) {
-      return `Mit unserem <strong>60-Sekunden-Azubi-Funnel</strong> und authentischen Kurzvideos aus Ihrem Betrieb bewerben sich junge Leute direkt am Handy – ohne nervige Bewerbungsmappe. <br><br>👉 <a href="azubi_funnel.html" style="color:#60a5fa; text-decoration:underline;">Hier Demo testen</a> oder <a href="${waLink}" target="_blank" style="color:#4ade80; text-decoration:underline;">direkt per WhatsApp schreiben</a>.`;
+    if (q.includes("handwerk") || q.includes("bau") || q.includes("zimmer") || q.includes("schrein") || q.includes("elektro") || q.includes("sanitär")) {
+      return `Top! Im <strong>Handwerk rund um Bad Windsheim</strong> funktioniert unser System extrem gut:<br><br>🎬 <strong>Video-Hook:</strong> <em>„Kein Bock auf langweiligen Bürojob? Schau dir an, was wir hier in 15 Sekunden auf die Beine stellen!“</em><br>📱 Dazu ein 60-Sekunden-Azubi-Funnel ohne Lebenslauf-Pflicht.<br><br>👉 <a href="${waLink}" target="_blank" rel="noopener noreferrer" style="color:#fcd34d; font-weight:700; text-decoration:underline;">Jetzt 15-Min.-Ideen-Call sichern →</a>`;
     }
-    if (q.includes("kunde") || q.includes("umsatz") || q.includes("werbung")) {
-      return `Wir schalten gezielte regionale Kurzvideos rund um <strong>Bad Windsheim</strong> und fangen jede Anfrage sofort per KI ab, damit kein Kunde verloren geht. <br><br>👉 <a href="${waLink}" target="_blank" style="color:#4ade80; text-decoration:underline;">Kostenloses 15-Min.-Gespräch anfragen</a>.`;
+    if (q.includes("kfz") || q.includes("auto") || q.includes("werkstatt")) {
+      return `Für <strong>Kfz-Betriebe</strong> drehen wir 15-Sekunden-Clips direkt an der Hebebühne mit echtem Sound &amp; Team-Vibe – das zieht junge Schrauber magisch an.<br><br>👉 <a href="azubi_funnel.html?firma=Ihre%20Kfz-Werkstatt" style="color:#60a5fa; text-decoration:underline;">Kfz-Azubi-Funnel live testen</a>`;
     }
-    if (q.includes("zeit") || q.includes("aufwand") || q.includes("lange")) {
-      return `Ihr Aufwand liegt bei nur ca. <strong>45 Minuten</strong> für den Videodreh vor Ort bei Ihnen im Betrieb. Schnitt, Technik, Werbung und KI übernehmen wir komplett.`;
+    if (q.includes("video") || q.includes("idee") || q.includes("reel")) {
+      return `Unsere stärkste 15-Sekunden-Formel:<br><strong>0–3 Sek.:</strong> Direkte Frage an Leute aus Bad Windsheim.<br><strong>4–11 Sek.:</strong> Echter Einblick in eure Arbeit.<br><strong>12–15 Sek.:</strong> Klick auf den 60-Sekunden-Link.<br><br>Wir drehen das in 45 Min. bei euch vor Ort! <a href="${waLink}" target="_blank" rel="noopener noreferrer" style="color:#fcd34d; text-decoration:underline;">Termin anfragen</a>`;
     }
-    if (q.includes("preis") || q.includes("kost") || q.includes("geld") || q.includes("teuer")) {
-      return `Da wir kein teurer Agentur-Wasserkopf sind, bieten wir faire Pakete speziell für regionale Betriebe – angepasst daran, ob Sie Azubis oder Neukunden suchen. <br><br>👉 <a href="${waLink}" target="_blank" style="color:#4ade80; text-decoration:underline;">Unverbindlich Konditionen per WhatsApp anfragen</a>.`;
+    if (q.includes("azubi") || q.includes("mitarbeiter") || q.includes("personal")) {
+      return `Junge Leute bewerben sich heute nicht mehr mit PDF-Lebenslauf. Mit unserem <strong>60-Sekunden-Funnel</strong> steigt die Bewerberquote um ein Vielfaches.<br><br>👉 <a href="azubi_funnel.html" style="color:#60a5fa; font-weight:700; text-decoration:underline;">Hier Demo selbst ausprobieren →</a>`;
     }
-    return `Gute Frage! Am besten klären wir das in einem kurzen, kostenlosen 15-Minuten-Gespräch direkt für Ihren Betrieb in der Region Bad Windsheim. <br><br>👉 <a href="${waLink}" target="_blank" style="color:#4ade80; text-decoration:underline;">Jetzt kurz per WhatsApp schreiben</a>.`;
+    if (q.includes("preis") || q.includes("kost") || q.includes("kondition")) {
+      return `Wir arbeiten ohne teuren Agentur-Wasserkopf und schnüren faire Starter-Pakete für regionale Betriebe – je nachdem, ob Sie Azubis oder Kunden brauchen.<br><br>👉 <a href="${waLink}" target="_blank" rel="noopener noreferrer" style="color:#fcd34d; font-weight:700; text-decoration:underline;">Unverbindlich per WhatsApp anfragen</a>`;
+    }
+
+    const safeRaw = raw.replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+    const customLink = `azubi_funnel.html?firma=${encodeURIComponent(raw)}`;
+    return `Stark! Ich habe direkt eine personalisierte Live-Vorschau für <strong>„${safeRaw}“</strong> vorbereitet:<br><br>🚀 <a href="${customLink}" style="color:#fcd34d; font-weight:700; text-decoration:underline;">Jetzt Azubi-Funnel für „${safeRaw}“ öffnen →</a><br><br>Oder schreib uns direkt per <a href="${waLink}" target="_blank" rel="noopener noreferrer" style="color:#4ade80; text-decoration:underline;">WhatsApp</a>, dann zeigen wir dir, wie wir das für euch umsetzen!`;
   }
+</script>
+<script>
+  // Automatische Scroll-Animationen für alle Karten & Sektionen
+  document.addEventListener("DOMContentLoaded", () => {
+    const items = document.querySelectorAll(".card, .stat-card, .demo-banner, .calc-box, .compare-box, .form-box, details");
+    items.forEach(el => el.classList.add("reveal"));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add("visible");
+          }, index * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    items.forEach(el => observer.observe(el));
+  });
 </script>
 </body>
 </html>
